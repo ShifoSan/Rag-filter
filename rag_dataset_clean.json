@@ -2750,5 +2750,93 @@
     "title": "Colossal Titan Raid",
     "url": "https://trello.com/c/snD9y6Bg",
     "rag_text": "Category: Raids\nTopic: Colossal Titan Raid\nObjectives:\n- Stall Bertholdt\n- Defeat Bertholdt\n- Defend Eren (required win condition; Eren must survive both phases)\n- Random Secondary Objectives (optional)\n\nPhase 1 (Stall Bertholdt - 50.0% Health):\nEren is injured and immobile after protecting you from Bertholdt shifting into the Colossal Titan. Damage Bertholdt to 50.0% health using cannons while he advances toward the wall and titans attack Eren. If either Bertholdt reaches the wall or Eren dies, the raid fails.\n\nPhase 2 (Defeat the Colossal Titan):\nBertholdt starts Phase 2 at 50.0% health (from Phase 1) and can be attacked directly. He only takes damage from his nape; limbs cannot be broken and he cannot be blinded. His nape becomes a weak spot (taking extra damage) after he uses a skill. Eren must continue to be protected throughout this phase.\n\nDrop Obtainment:\n- Requires at least 5.0% credit to open chests. Credit is obtained through damage dealt in either Phase 1 or Phase 2.\n- Two chest types: Raider's Chest (purple) and Emperor's Trove (red). Emperor's Trove has 2x drop rates and requires an Emperor's Key.\n- Grants 3 drops per chest, or 4 drops with the +1 drop gamepass.\n\nRaid-Exclusive Drops:\n- Colossal Scars\n- Scorched Cloak\n- Warrior's Armband\n- Atomic Bomb\n- Aspiring Warrior's Attire\n- Superheated\n- Mushroom Cloud"
+  },
+  {
+    "id": "6a46eaef415a37300ef2880e_0",
+    "category": "Builds",
+    "subgroup": "Ackerman",
+    "title": "Ackerman ODM",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Ackerman ODM\nGroup: Ackerman\nFamily: Ackerman\nBuild Type: ODM\nCredits: zuma\n\nPerks:\n- Core: Perfect Form\n- Offense: Kengo\n- Offense: Black Flash\n- Defense: Immortal\n- Support: Font of Inspiration\n\nMemories:\n- Gambler (4-Star)\n- Apotheosis (4-Star)\n- Tactician (3-Star)\n- Flashstep (3-Star)\n- Crescendo (1-Star)\n\nSkills:\n- Rage Mode\n- Order: Rage\n- Black Flare\n- Red Flare\n- Blade Dance\n\nArtifacts:\n- Feathered Bicorn: x2 ODM DMG\n- Crystal Necklace: x2 ODM DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD"
+  },
+  {
+    "id": "6a46eaef415a37300ef2880f_0",
+    "category": "Builds",
+    "subgroup": "Ackerman",
+    "title": "Ackerman TS",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Ackerman TS\nGroup: Ackerman\nFamily: Ackerman\nBuild Type: TS\nCredits: zuma\n\nPerks:\n- Core: Maximum Firepower\n- Offense: Kengo\n- Offense: Black Flash\n- Defense: Immortal\n- Support: Font of Inspiration\n\nMemories:\n- Afterimages (4-Star)\n- Apotheosis (4-Star)\n- Supernova (3-Star)\n- Tactician (3-Star)\n- Crescendo (1-Star)\n\nSkills:\n- Rage Mode\n- Order: Rage\n- Black Flare\n- Lightning Bolt\n- Thunder Barrage\n\nArtifacts:\n- Feathered Bicorn: x2 TS DMG\n- Crystal Necklace: x2 TS DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD\n\nNotes:\n- Can replace Font of Inspiration with Munitions Master."
+  },
+  {
+    "id": "6a46eaf5415a37300ef28818_0",
+    "category": "Builds",
+    "subgroup": "Shiki",
+    "title": "Shiki ODM",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Shiki ODM\nGroup: Shiki\nFamily: Shiki\nBuild Type: ODM\nCredits: zuma\n\nPerks:\n- Core: Perfect Form\n- Offense: Kengo\n- Offense: Black Flash\n- Defense: Immortal\n- Support: Font of Inspiration\n\nMemories:\n- Gambler (4-Star)\n- Apotheosis (4-Star)\n- Tactician (3-Star)\n- Assassin (3-Star)\n- Crescendo (1-Star)\n\nSkills:\n- Shifting\n- Rage Mode\n- Order: Rage\n- Black Flare\n- Blade Dance\n\nTitan Skills (Armored):\n- Courage\n- Phase Shift\n- Eject\n- Unstoppable Charge\n- Earth Breaker\n\nArtifacts:\n- Feathered Bicorn: x2 ODM DMG\n- Crystal Necklace: x2 ODM DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD\n\nNotes:\n- Switch Shifting for Red Flare in Female Raids."
+  },
+  {
+    "id": "6a46eaf4415a37300ef28817_0",
+    "category": "Builds",
+    "subgroup": "Shiki",
+    "title": "Shiki TS",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Shiki TS\nGroup: Shiki\nFamily: Shiki\nBuild Type: TS\nCredits: zuma\n\nPerks:\n- Core: Maximum Firepower\n- Offense: Kengo\n- Offense: Black Flash\n- Defense: Immortal\n- Support: Font of Inspiration\n\nMemories:\n- Afterimages (4-Star)\n- Apotheosis (4-Star)\n- Tactician (3-Star)\n- Supernova (3-Star)\n- Crescendo (1-Star)\n\nSkills:\n- Shifting\n- Rage Mode\n- Order: Rage\n- Black Flare\n- Lightning Bolt\n\nTitan Skills (Armored):\n- Earth Breaker\n- Unstoppable Charge\n- Eject\n- Courage\n- Phase Shift\n\nArtifacts:\n- Feathered Bicorn: x2 TS DMG\n- Crystal Necklace: x2 TS DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD\n\nNotes:\n- Replace Shifting with Thunder Barrage in Female Raids."
+  },
+  {
+    "id": "6a46eaf3415a37300ef28816_0",
+    "category": "Builds",
+    "subgroup": "Shiki",
+    "title": "Shiki Colossal",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Shiki Colossal\nGroup: Shiki\nFamily: Shiki\nBuild Type: Colossal\nCredits: zuma\n\nPerks:\n- Core: Founder's Blessing\n- Offense: Art of War\n- Offense: Warchief\n- Defense: Immortal\n- Support: Font of Inspiration\n\nMemories:\n- Apotheosis (4-Star)\n- Quakestrike (3-Star)\n- Furyforge (3-Star)\n- Tactician (3-Star)\n- Stormcharged (2-Star)\n\nSkills:\n- Order: Rage\n- Shifting\n- Black Flare\n- Flashbang\n- Lightning Bolt\n\nTitan Skills:\n- Tectonic Quake\n- Incendiary Volley\n- Heatwave\n- Seismic Shock\n- Eject\n\nArtifacts:\n- Colossal Scars: x2 Shifter DMG\n- Scorched Cloak: x2 Shifter DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: TANK\n- Support: CD\n\nNotes:\n- Tactician and Font of Inspiration are used for flares/orders before shifting in Armored/Colossal Raids.\n- Swap Font of Inspiration for Munitions Master in Attack Raids."
+  },
+  {
+    "id": "6a46eaf0415a37300ef28810_0",
+    "category": "Builds",
+    "subgroup": "Helos",
+    "title": "Helos ODM",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Helos ODM\nGroup: Helos\nFamily: Helos\nBuild Type: ODM\nCredits: zuma\n\nPerks:\n- Core: Perfect Form\n- Offense: Kengo\n- Offense: Black Flash\n- Defense: Immortal\n- Support: Font of Inspiration\n- Support: Peerless Commander\n\nMemories:\n- Afterimages (4-Star)\n- Gambler (4-Star)\n- Tactician (3-Star)\n- Quakestrike (3-Star)\n- Crescendo (1-Star)\n\nSkills:\n- Order: Revolution\n- Order: Rage\n- Black Flare\n- Kingslayer\n- Avenging Execution\n\nArtifacts:\n- Feathered Bicorn: x2 ODM DMG\n- Crystal Necklace: x2 ODM DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD\n\nNotes:\n- Replace Quakestrike with Flashstep in Female Raids.\n- To always use Flashstep, replace Crescendo or Tactician."
+  },
+  {
+    "id": "6a46eaf1415a37300ef28812_0",
+    "category": "Builds",
+    "subgroup": "Helos",
+    "title": "Helos TS",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Helos TS\nGroup: Helos\nFamily: Helos\nBuild Type: TS\nCredits: zuma\n\nPerks:\n- Core: Maximum Firepower\n- Offense: Kengo\n- Offense: Black Flash\n- Defense: Immortal\n- Support: Font of Inspiration\n- Support: Peerless Commander\n\nMemories:\n- Afterimages (4-Star)\n- Supernova (3-Star)\n- Quakestrike (3-Star)\n- Tactician (3-Star)\n- Crescendo (1-Star)\n\nSkills:\n- Order: Revolution\n- Order: Rage\n- Avenging Execution\n- Kingslayer\n- Black Flare\n\nArtifacts:\n- Feathered Bicorn: x2 TS DMG\n- Crystal Necklace: x2 TS DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD\n\nNotes:\n- Can swap Peerless Commander for Munitions Master during Armored Raids or if experiencing resource conservation issues."
+  },
+  {
+    "id": "6a46eaf1415a37300ef28811_0",
+    "category": "Builds",
+    "subgroup": "Helos",
+    "title": "Helos Burn ODM",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Helos Burn ODM\nGroup: Helos\nFamily: Helos\nBuild Type: Burn ODM\nCredits: zuma\n\nPerks:\n- Core: Perfect Form\n- Offense: Everlasting Flame\n- Offense: Kengo\n- Defense: Immortal\n- Support: Font of Inspiration\n- Support: Peerless Commander\n\nMemories:\n- Afterimages (4-Star)\n- Gambler (4-Star)\n- Quakestrike (3-Star)\n- Tactician (3-Star)\n- Crescendo (1-Star)\n\nSkills:\n- Order: Revolution\n- Order: Rage\n- Black Flare\n- Avenging Execution\n- Kingslayer\n\nArtifacts:\n- Feathered Bicorn: x2 ODM DMG\n- Scorched Cloak: x2 ODM DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD\n\nNotes:\n- Replace Quakestrike with Flashstep in Female Raids.\n- To always use Flashstep, replace Tactician or Crescendo."
+  },
+  {
+    "id": "6a46eaf2415a37300ef28813_0",
+    "category": "Builds",
+    "subgroup": "Fritz",
+    "title": "Fritz Colossal",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Fritz Colossal\nGroup: Fritz\nFamily: Fritz\nBuild Type: Colossal\nCredits: zuma\n\nPerks:\n- Core: Founder's Blessing\n- Offense: Art of War\n- Defense: Immortal\n- Defense: Adaptation\n- Support: Font of Inspiration\n- Support: Peerless Commander\n\nMemories:\n- Apotheosis (4-Star)\n- Quakestrike (3-Star)\n- Furyforge (3-Star)\n- Tactician (3-Star)\n- Stormcharged (2-Star)\n\nSkills:\n- Founder's Order\n- Shifting\n- Black Flare\n- Chaos\n- Revolving Pierce\n\nTitan Skills:\n- Incendiary Volley\n- Heatwave\n- Seismic Shock\n- Tectonic Quake\n- Eject\n\nArtifacts:\n- Colossal Scars: x2 Shifter DMG\n- Scorched Cloak: x2 Shifter DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: TANK\n- Support: CD\n\nNotes:\n- Use Crescendo when playing with an ODM/TS user."
+  },
+  {
+    "id": "6a46eaf3415a37300ef28815_0",
+    "category": "Builds",
+    "subgroup": "Fritz",
+    "title": "Fritz Colossal Shiganshina Breach",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Fritz Colossal Shiganshina Breach\nGroup: Fritz\nFamily: Fritz\nBuild Type: Colossal Shiganshina Breach\nCredits: zuma\n\nPerks:\n- Core: Founder's Blessing\n- Offense: Kengo\n- Defense: Immortal\n- Defense: Font of Vitality\n- Support: Soulfeed\n- Support: Unwavering Belief\n\nMemories:\n- Apotheosis (4-Star)\n- Afterimages (4-Star)\n- Flashstep (3-Star)\n- Tactician (3-Star)\n- Gem Fiend (2-Star)\n\nSkills:\n- Shifting\n- Founder's Order\n- Acoustic Shells\n- Chaos\n- Hellfire Barrage\n\nTitan Skills:\n- Heatwave\n- Seismic Shock\n- Incendiary Volley\n- Tectonic Quake\n- Eject\n\nArtifacts:\n- Colossal Scars: x2 CDR\n- Scarf / Any Mythic: x2 CDR\n\nSkill Tree Paths:\n- Offense: CRIT\n- Defense: HP\n- Support: CD"
+  },
+  {
+    "id": "6a46eaf2415a37300ef28814_0",
+    "category": "Builds",
+    "subgroup": "Fritz",
+    "title": "Fritz X2 Nuke",
+    "url": null,
+    "rag_text": "Category: Builds\nTopic: Fritz X2 Nuke\nGroup: Fritz\nFamily: Fritz\nBuild Type: X2 Nuke\nCredits: zuma\n\nPerks:\n- Core: Founder's Blessing\n- Offense: Art of War\n- Defense: Immortal\n- Defense: Adaptation\n- Support: Font of Inspiration\n- Support: Peerless Commander\n\nMemories:\n- Apotheosis (4-Star)\n- Necromantic (4-Star)\n- Quakestrike (3-Star)\n- Tactician (3-Star)\n- Furyforge (3-Star)\n\nSkills:\n- Shifting\n- Founder's Order\n- Chaos\n- Revolving Pierce\n- Black Flare\n\nTitan Skills:\n- Heatwave\n- Seismic Shock\n- Incendiary Volley\n- Tectonic Quake\n- Eject\n\nArtifacts:\n- Colossal Scars: x2 Shifter DMG\n- Scorched Cloak: x2 Shifter DMG\n\nSkill Tree Paths:\n- Offense: DMG\n- Defense: HP\n- Support: CD\n\nNotes:\n- Can swap Immortal for no defense perk to die from spears faster. To use Gambler, swap out Furyforge."
   }
 ]
