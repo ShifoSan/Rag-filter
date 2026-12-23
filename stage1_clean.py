@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections import Counter
+from difflib import SequenceMatcher
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -13,6 +15,7 @@ INPUT_PATH = BASE_DIR / "rag_chunks (3) (1).json"
 WORK_DIR = BASE_DIR / "work"
 OUTPUT_PATH = WORK_DIR / "stage1_cleaned.json"
 BATCH_SIZE = 25
+SLUG_MISMATCH_THRESHOLD = 0.70
 
 DROP_CATEGORIES = {
     "Introduction",
@@ -24,7 +27,16 @@ DROP_CATEGORIES = {
 ARTIFACT_RARITIES = {"Rare", "Epic", "Legendary", "Mythical"}
 PERK_SPLIT_TITLES = {"Body Perks", "Offense Perks", "Defense Perks", "Support Perks"}
 HR_SPLIT_TITLES = {"Mission Info", "Achievements", "Match Modifiers", "Family Skill Tree"}
-PERK_RARITY_NAMES = ("Mythical", "Legendary", "Epic", "Rare", "Common")
+
+LINK_OVERRIDES = {
+    ("iXxlma3B", "Iz1LdfDB"): "Mission Info",
+    ("xJSDXrMi", "Iz1LdfDB"): "Mission Info",
+    ("V8tdIBi7", "Iz1LdfDB"): "Mission Info",
+    ("rvFZGtdv", "Iz1LdfDB"): "Mission Info",
+    ("cdXjnNLH", "Vkbg74nK"): "Deus Ex Machina Blade",
+    ("RNqULr6J", "Vkbg74nK"): "Deus Ex Machina Blade",
+    ("BwZnvnGg", "5tnHTeiS"): "Female Titan Skill Tree",
+}
 
 EXACT_DIVIDERS = {
     "Families": {"Secret (Badge)"},
@@ -124,15 +136,51 @@ def build_card_id_map(cards: list[dict]) -> dict[str, str]:
     return id_map
 
 
+def normalize_for_match(text: str) -> str:
+    text = re.sub(r"^\d+-", "", text.lower())
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
+
+
 def resolve_trello_ref(
+    source_card_id: str,
     cid: str,
     slug: str | None,
     raw_url: str,
     id_map: dict[str, str],
     unresolved: list[dict],
+    overridden: list[dict],
+    slug_mismatches: list[dict],
 ) -> str:
+    override = LINK_OVERRIDES.get((source_card_id, cid))
+    if override is not None:
+        overridden.append(
+            {
+                "source": source_card_id,
+                "target": cid,
+                "slug": slug,
+                "mapped_title": id_map.get(cid),
+                "override_title": override,
+            }
+        )
+        return override
     if cid in id_map:
-        return id_map[cid]
+        title = id_map[cid]
+        if slug:
+            norm_slug = normalize_for_match(slug)
+            norm_title = normalize_for_match(title)
+            ratio = SequenceMatcher(None, norm_slug, norm_title).ratio()
+            if ratio < SLUG_MISMATCH_THRESHOLD:
+                slug_mismatches.append(
+                    {
+                        "source": source_card_id,
+                        "target": cid,
+                        "slug": slug,
+                        "title": title,
+                        "ratio": round(ratio, 3),
+                    }
+                )
+        return title
     clean_url = raw_url.split(" ", 1)[0].strip()
     unresolved.append({"id": cid, "url": clean_url, "slug": slug})
     if slug:
@@ -155,13 +203,38 @@ def pad_replacement(text: str, start: int, end: int, replacement: str) -> str:
     return replacement
 
 
-def resolve_links(text: str, id_map: dict[str, str], unresolved: list[dict]) -> str:
+def resolve_links(
+    source_card_id: str,
+    text: str,
+    id_map: dict[str, str],
+    unresolved: list[dict],
+    overridden: list[dict],
+    slug_mismatches: list[dict],
+) -> str:
     def _replace_md(m: re.Match[str]) -> str:
-        title = resolve_trello_ref(m.group(3), m.group(4), m.group(2), id_map, unresolved)
+        title = resolve_trello_ref(
+            source_card_id,
+            m.group(3),
+            m.group(4),
+            m.group(2),
+            id_map,
+            unresolved,
+            overridden,
+            slug_mismatches,
+        )
         return pad_replacement(m.string, m.start(), m.end(), title)
 
     def _replace_bare(m: re.Match[str]) -> str:
-        title = resolve_trello_ref(m.group(1), m.group(2), m.group(0), id_map, unresolved)
+        title = resolve_trello_ref(
+            source_card_id,
+            m.group(1),
+            m.group(2),
+            m.group(0),
+            id_map,
+            unresolved,
+            overridden,
+            slug_mismatches,
+        )
         return pad_replacement(m.string, m.start(), m.end(), title)
 
     text = TRELLO_MD_LINK_RE.sub(_replace_md, text)
@@ -414,6 +487,8 @@ def verify_chunks(chunks: list[dict], batches: list[tuple[str, int]]) -> None:
 def process_cards(raw_cards: list[dict]) -> tuple[list[dict], dict]:
     id_map = build_card_id_map(raw_cards)
     unresolved: list[dict] = []
+    overridden: list[dict] = []
+    slug_mismatches: list[dict] = []
     warnings: list[str] = []
     current_subgroup: dict[str, str] = {}
 
@@ -460,7 +535,7 @@ def process_cards(raw_cards: list[dict]) -> tuple[list[dict], dict]:
             common_families.append(title)
             continue
 
-        body = resolve_links(body, id_map, unresolved)
+        body = resolve_links(card_id, body, id_map, unresolved, overridden, slug_mismatches)
 
         if category == "Artifacts":
             body, did_dedupe = dedupe_artifact_substats(title, subgroup, body, warnings)
@@ -509,6 +584,8 @@ def process_cards(raw_cards: list[dict]) -> tuple[list[dict], dict]:
         "split_cards": split_cards,
         "final_chunks": len(chunks),
         "unresolved_trello_links": unresolved,
+        "overridden_links": overridden,
+        "slug_mismatches": slug_mismatches,
         "warnings": warnings,
     }
     return chunks, stats
@@ -529,6 +606,11 @@ def main() -> None:
     for entry in stats["unresolved_trello_links"]:
         unique_unresolved[entry["id"]] = entry
 
+    unique_mismatches = {}
+    for entry in stats["slug_mismatches"]:
+        key = (entry["source"], entry["target"], entry["slug"])
+        unique_mismatches[key] = entry
+
     print(f"Raw cards: {stats['raw_cards']}")
     print(f"Dropped by category ({sum(stats['dropped_by_category'].values())}): {stats['dropped_by_category']}")
     print(f"Dropped dividers: {stats['dropped_dividers']}")
@@ -538,6 +620,21 @@ def main() -> None:
     print(f"Split cards: {stats['split_cards']}")
     print(f"Final Stage 1 chunks: {stats['final_chunks']}")
     print(f"Batches ({len(batches)}): {batches}")
+    print(f"Overridden Trello links ({len(stats['overridden_links'])}):")
+    for entry in stats["overridden_links"]:
+        print(
+            f"  - {entry['source']} -> {entry['target']} ({entry['slug']}): "
+            f"{entry['mapped_title']!r} -> {entry['override_title']!r}"
+        )
+    print(
+        f"Slug/title mismatch warnings (<{SLUG_MISMATCH_THRESHOLD:.2f}, "
+        f"{len(unique_mismatches)} unique, {len(stats['slug_mismatches'])} occurrences):"
+    )
+    for entry in unique_mismatches.values():
+        print(
+            f"  - WARNING {entry['source']} -> {entry['target']}: "
+            f"slug={entry['slug']!r} vs title={entry['title']!r} (ratio={entry['ratio']:.3f})"
+        )
     print(
         f"Unresolved Trello link IDs ({len(unique_unresolved)} unique, "
         f"{len(stats['unresolved_trello_links'])} occurrences):"

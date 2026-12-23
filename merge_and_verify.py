@@ -27,7 +27,13 @@ SCAR_PATTERNS = (
     ("needs_revising", re.compile(r"\[needs revising\]", re.IGNORECASE)),
     ("emoji_shortcode", re.compile(r"(?<![\w/]):[a-z][a-z0-9_+-]{1,30}:(?![\w/])")),
     ("markdown_image", re.compile(r"!\[[^\]]*\]\(")),
-    ("heading_hashes", re.compile(r"^###+\s", re.MULTILINE)),
+    ("heading_hashes", re.compile(r"^#{1,6}\s", re.MULTILINE)),
+)
+META_LEAKAGE_PATTERNS = (
+    ("source_prep", re.compile(r"\b(?:per|in|from)\s+(?:the\s+)?source\b", re.IGNORECASE)),
+    ("source_verb", re.compile(r"\bsource\s+(?:also\s+)?(?:lists|reads|text|note|states|says|omits|discrepancy)\b", re.IGNORECASE)),
+    ("copy_paste", re.compile(r"\bcopy-paste\b", re.IGNORECASE)),
+    ("missing_meta", re.compile(r"\b(?:names?\s+missing|listed\s+as\s+unknown\s+\"\?\")", re.IGNORECASE)),
 )
 
 TINY_BODY_THRESHOLD = 40
@@ -231,6 +237,7 @@ def audit_numbers(kept: list[dict], dropped_with_notes: list[dict]) -> list[dict
 
 def run_quality_checks(kept: list[dict]) -> dict:
     scars = []
+    meta_leakage = []
     tiny_bodies = []
     norm_groups: dict[str, list[dict]] = defaultdict(list)
     normalized_items = []
@@ -245,6 +252,20 @@ def run_quality_checks(kept: list[dict]) -> dict:
             matches = pattern.findall(rag_text)
             if matches:
                 scars.append(
+                    {
+                        "id": chunk["id"],
+                        "title": chunk["title"],
+                        "source_file": entry["source_file"],
+                        "pattern": label,
+                        "matches": matches[:10],
+                        "count": len(matches),
+                    }
+                )
+
+        for label, pattern in META_LEAKAGE_PATTERNS:
+            matches = pattern.findall(rag_text)
+            if matches:
+                meta_leakage.append(
                     {
                         "id": chunk["id"],
                         "title": chunk["title"],
@@ -308,6 +329,7 @@ def run_quality_checks(kept: list[dict]) -> dict:
 
     return {
         "scars": scars,
+        "meta_leakage": meta_leakage,
         "tiny_bodies": tiny_bodies,
         "exact_duplicate_bodies": exact_dups,
         "near_duplicate_bodies": near_dups,
@@ -342,6 +364,7 @@ def build_summary(
         "chunks_extra_multiset": sum(1 for f in numeric_flags if f["extra_multiset"]),
         "chunks_with_numeric_notes": sum(1 for f in numeric_flags if f["numeric_notes"]),
         "scar_hits": len(quality["scars"]),
+        "meta_leakage_hits": len(quality["meta_leakage"]),
         "tiny_body_hits": len(quality["tiny_bodies"]),
         "exact_duplicate_groups": len(quality["exact_duplicate_bodies"]),
         "near_duplicate_pairs": len(quality["near_duplicate_bodies"]),
@@ -402,12 +425,15 @@ def print_summary(files: list[Path], summary: dict, dropped: list[dict], quality
         f"numeric_notes={summary['chunks_with_numeric_notes']}"
     )
     print(
-        f"Quality checks: scars={summary['scar_hits']} | tiny_bodies={summary['tiny_body_hits']} | "
+        f"Quality checks: scars={summary['scar_hits']} | meta_leakage={summary['meta_leakage_hits']} | "
+        f"tiny_bodies={summary['tiny_body_hits']} | "
         f"exact_dup_groups={summary['exact_duplicate_groups']} | "
         f"near_dup_pairs={summary['near_duplicate_pairs']}"
     )
     for hit in quality["scars"]:
         print(f"  SCAR {hit['id']} [{hit['pattern']}]: {hit['matches']}")
+    for hit in quality["meta_leakage"]:
+        print(f"  META {hit['id']} [{hit['pattern']}]: {hit['matches']}")
     for group in quality["exact_duplicate_bodies"]:
         ids = [m["id"] for m in group["chunks"]]
         print(f"  EXACT_DUP {ids}")
